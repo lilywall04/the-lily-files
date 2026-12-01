@@ -1,27 +1,28 @@
-import ObsessionCard from "@/components/obsessions/ObsessionCard";
+import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import ObsessionFeed from "@/components/obsessions/ObsessionFeed";
 import { obsessions } from "@/data/mockData";
-import EmptyState from "@/components/ui/EmptyState";
+
+export const metadata: Metadata = {
+  title: "Obsessions | The Lily Files",
+};
 
 export default function ObsessionsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-10">
+    <div className="mx-auto max-w-7xl px-6 py-12">
       <PageHeader
         title="Obsessions"
-        description="Current favorites, little discoveries, and things I keep coming back to."
+        eyebrow="Currently can't live without"
+        description="Favorite things description placeholder."
       />
-      {obsessions.length === 0 ? (
-        <EmptyState
-          title="No favorites filed yet"
-          description="I’ll add new finds here as they come along."
-        />
-      ) : (
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {obsessions.map((obsession) => (
-            <ObsessionCard key={obsession.id} obsession={obsession} />
-          ))}
-        </div>
-      )}
+
+      <ObsessionFeed obsessions={obsessions} />
+
+      <section className="mt-12 border-t border-gold/40 py-10 text-center">
+        <p className="font-handwritten text-3xl text-burgundy">
+          Always finding something new to love.
+        </p>
+      </section>
     </div>
   );
 }
