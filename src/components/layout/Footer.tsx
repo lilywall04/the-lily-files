@@ -53,12 +53,9 @@ export default function Footer() {
               Behind the screen
             </h2>
 
-            <Link
-              href="/admin"
-              className="text-sm hover:text-burgundy"
-            >
+            <p className="text-sm text-muted">
               The Editor&apos;s Desk
-            </Link>
+            </p>
 
             <p className="mt-5 font-handwritten
               text-3xl text-burgundy"
