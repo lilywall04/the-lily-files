@@ -10,14 +10,24 @@ import {
 } from "@/lib/posts";
 
 import {
-  currentStatus,
-  spottedUpdates,
-} from "@/data/mockData";
+  getCurrentStatus,
+  getSpottedUpdates,
+  getSiteSettings,
+} from "@/lib/content";
 
 export default async function Home() {
-  const [featuredPost, recentPosts] = await Promise.all([
+  const [
+    featuredPost,
+    recentPosts,
+    currentStatus,
+    spottedUpdates,
+    settings,
+  ] = await Promise.all([
     getFeaturedPost(),
     getRecentPosts(7),
+    getCurrentStatus(),
+    getSpottedUpdates(),
+    getSiteSettings(),
   ]);
 
   const otherPosts = recentPosts
@@ -41,7 +51,10 @@ export default async function Home() {
         </div>
 
         <aside className="space-y-10">
-          <Currently items={currentStatus} />
+          <Currently
+            items={currentStatus}
+            imageUrl={settings.editor_photo || null}
+          />
 
           <SpottedFeed
             updates={spottedUpdates}

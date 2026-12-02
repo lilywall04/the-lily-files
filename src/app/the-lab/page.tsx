@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
 import ProjectCard from "@/components/projects/ProjectCard";
-import { projects } from "@/data/mockData";
+import { getProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "The Lab | The Lily Files",
   description: "Explore projects and experiments.",
 };
 
-export default function LabPage() {
+export default async function TheLabPage() {
+  const projects = await getProjects();
+
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
       <PageHeader

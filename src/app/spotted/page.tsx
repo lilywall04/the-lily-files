@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
-import { spottedUpdates } from "@/data/mockData";
-import { formatDate } from "@/lib/posts";
+import { getSpottedUpdates } from "@/lib/content";
+import { formatDate } from "@/lib/formatters";
 
 export const metadata: Metadata = {
   title: "Spotted | The Lily Files",
 };
 
-export default function SpottedPage() {
-  const updates = spottedUpdates
-    .filter((update) => update.published)
-    .sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() -
-        new Date(a.createdAt).getTime()
-    );
+export default async function SpottedPage() {
+  const spottedUpdates = await getSpottedUpdates();
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
@@ -26,11 +20,11 @@ export default function SpottedPage() {
       />
 
       <div className="mx-auto max-w-2xl">
-        {updates.length === 0 ? (
+        {spottedUpdates.length === 0 ? (
           <EmptyState />
         ) : (
           <div className="ml-3 border-l border-gold/60">
-            {updates.map((update) => (
+            {spottedUpdates.map((update) => (
               <article
                 key={update.id}
                 className="relative pb-10 pl-8"

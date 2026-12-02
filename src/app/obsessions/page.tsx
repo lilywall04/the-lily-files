@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import ObsessionFeed from "@/components/obsessions/ObsessionFeed";
-import { obsessions } from "@/data/mockData";
+import { getObsessions } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Obsessions | The Lily Files",
 };
 
-export default function ObsessionsPage() {
+export default async function ObsessionsPage() {
+  const obsessions = await getObsessions();
+
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
       <PageHeader

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 const links = [
   { name: "Home", href: "/" },
@@ -16,7 +16,7 @@ const links = [
   { label: "Archive", href: "/archive" },
 ];
 
-export default function Navbar() {
+function NavbarContent() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -93,5 +93,17 @@ export default function Navbar() {
         )}
       </div>
     </nav>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense
+      fallback={
+        <div className="h-14 border-b border-gold/30 bg-paper" />
+      }
+    >
+      <NavbarContent />
+    </Suspense>
   );
 }
