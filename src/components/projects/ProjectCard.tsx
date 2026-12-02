@@ -1,44 +1,76 @@
-import Link from "next/link";
+import { Code2, ArrowUpRight } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import type { Project } from "@/types";
 
-export default function ProjectCard({ project }: { project: Project }) {
+interface ProjectCardProps {
+  project: Project;
+}
+
+const statusLabels: Record<Project["status"], string> = {
+  planned: "Planned",
+  "in-progress": "In progress",
+  completed: "Completed",
+};
+
+export default function ProjectCard({
+  project,
+}: ProjectCardProps) {
   return (
-    <article className="border border-gold/50 p-5">
+    <article className="flex h-full flex-col border border-gold/40">
       <ImagePlaceholder
         src={project.imageUrl}
         alt={project.title}
-        aspectRatio="landscape"
+        aspectRatio="wide"
       />
-      <div className="pt-5">
-        <p className="text-xs uppercase tracking-widest text-burgundy">
-          {project.status.replace("-", " ")}
+
+      <div className="flex flex-1 flex-col p-6">
+        <p className="mb-3 text-xs uppercase tracking-widest text-burgundy">
+          {statusLabels[project.status]}
         </p>
-        <h2 className="mt-2 font-serif text-2xl">{project.title}</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+
+        <h3 className="font-serif text-3xl">
+          {project.title}
+        </h3>
+
+        <p className="mt-4 leading-relaxed text-muted">
           {project.description}
         </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
+
+        <div className="my-6 flex flex-wrap gap-2">
           {project.technologies.map((technology) => (
-            <li
+            <span
               key={technology}
-              className="bg-blush px-2 py-1 text-xs text-ink"
+              className="border border-gold/50 px-3 py-1 text-xs"
             >
               {technology}
-            </li>
+            </span>
           ))}
-        </ul>
-        {(project.liveUrl || project.githubUrl) && (
-          <div className="mt-5 flex gap-4 text-xs uppercase tracking-widest text-burgundy">
-            {project.liveUrl && (
-              <Link href={project.liveUrl} target="_blank" rel="noreferrer">
-                Visit project
-              </Link>
-            )}
+        </div>
+
+        {(project.githubUrl || project.liveUrl) && (
+          <div className="mt-auto flex flex-wrap gap-5 border-t border-gold/40 pt-5">
             {project.githubUrl && (
-              <Link href={project.githubUrl} target="_blank" rel="noreferrer">
-                Source
-              </Link>
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-burgundy hover:underline"
+              >
+                <Code2 size={16} />
+                Source code
+              </a>
+            )}
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-burgundy hover:underline"
+              >
+                Live demo
+                <ArrowUpRight size={16} />
+              </a>
             )}
           </div>
         )}

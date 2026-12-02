@@ -62,3 +62,10 @@ export interface Obsession {
   imageUrl: string | null;
   link: string | null;
 }
+
+export interface TimelineItem {
+  id: string;
+  date: string;
+  title: string;
+  description: string;
+}

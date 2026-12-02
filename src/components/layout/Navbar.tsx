@@ -13,6 +13,7 @@ const links = [
   { name: "Photo Diary", href: "/photo-diary" },
   { name: "Obsessions", href: "/obsessions" },
   { name: "About", href: "/about" },
+  { label: "Archive", href: "/archive" },
 ];
 
 export default function Navbar() {

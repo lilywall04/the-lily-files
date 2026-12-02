@@ -5,6 +5,7 @@ import type {
   Photo,
   Project,
   Obsession,
+  TimelineItem,
 } from "@/types";
 
 export const posts: Post[] = [
@@ -103,3 +104,30 @@ export const obsessions: Obsession[] = Array.from(
     link: null,
   })
 );
+
+export const timeline: TimelineItem[] = [
+  {
+    id: "timeline-1",
+    date: "2026",
+    title: "Milestone placeholder 1",
+    description: "Milestone description placeholder.",
+  },
+  {
+    id: "timeline-2",
+    date: "2025",
+    title: "Milestone placeholder 2",
+    description: "Milestone description placeholder.",
+  },
+  {
+    id: "timeline-3",
+    date: "2024",
+    title: "Milestone placeholder 3",
+    description: "Milestone description placeholder.",
+  },
+  {
+    id: "timeline-4",
+    date: "2023",
+    title: "Milestone placeholder 4",
+    description: "Milestone description placeholder.",
+  },
+];
