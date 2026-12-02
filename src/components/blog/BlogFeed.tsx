@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import PostCard from "@/components/blog/PostCard";
 import EmptyState from "@/components/ui/EmptyState";
-import { categoryLabels } from "@/lib/posts";
+import { categoryLabels } from "@/lib/formatters";
 import type { Post, PostCategory } from "@/types";
 
 interface BlogFeedProps {

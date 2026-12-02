@@ -10,7 +10,7 @@ import {
 
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import EmptyState from "@/components/ui/EmptyState";
-import { formatDate } from "@/lib/posts";
+import { formatDate } from "@/lib/formatters";
 import type { Photo } from "@/types";
 
 interface PhotoGalleryProps {

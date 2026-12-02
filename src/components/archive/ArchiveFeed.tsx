@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
-import { categoryLabels, formatDate } from "@/lib/posts";
+import { categoryLabels, formatDate } from "@/lib/formatters";
 import type { Post } from "@/types";
 
 interface ArchiveFeedProps {

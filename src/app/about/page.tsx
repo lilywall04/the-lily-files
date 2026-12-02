@@ -6,24 +6,49 @@ import Timeline from "@/components/about/Timeline";
 import Currently from "@/components/home/Currently";
 
 import {
-  timeline,
-  currentStatus,
-} from "@/data/mockData";
+  getTimeline,
+  getCurrentStatus,
+  getSiteSettings,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About | The Lily Files",
 };
 
-const quickFacts = [
-  { label: "Based in", value: "Location placeholder" },
-  { label: "Education", value: "Education placeholder" },
-  { label: "Occupation", value: "Occupation placeholder" },
-  { label: "Interests", value: "Interests placeholder" },
-  { label: "Favorite thing", value: "Favorite placeholder" },
-  { label: "Current goal", value: "Goal placeholder" },
-];
+export default async function AboutPage() {
+  const [timeline, currentStatus, settings] = await Promise.all([
+    getTimeline(),
+    getCurrentStatus(),
+    getSiteSettings(),
+  ]);
 
-export default function AboutPage() {
+  const quickFacts = [
+    {
+      label: "Based in",
+      value: settings.location || "Location placeholder",
+    },
+    {
+      label: "Education",
+      value: settings.education || "Education placeholder",
+    },
+    {
+      label: "Occupation",
+      value: settings.occupation || "Occupation placeholder",
+    },
+    {
+      label: "Interests",
+      value: settings.interests || "Interests placeholder",
+    },
+    {
+      label: "Favorite thing",
+      value: settings.favorite_thing || "Favorite thing placeholder",
+    },
+    {
+      label: "Current goal",
+      value: settings.current_goal || "Goal placeholder",
+    },
+  ];
+
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
       <PageHeader
@@ -35,6 +60,7 @@ export default function AboutPage() {
       {/* Introduction */}
       <section className="grid items-center gap-10 md:grid-cols-2">
         <ImagePlaceholder
+          src={settings.editor_photo || null}
           alt="Portrait placeholder"
           aspectRatio="portrait"
         />
@@ -49,14 +75,11 @@ export default function AboutPage() {
           </h2>
 
           <p className="mt-6 leading-loose text-muted">
-            Biography paragraph placeholder. This section
-            will introduce who I am and what I do.
+            {settings.about_intro || "Introduction placeholder."}
           </p>
 
           <p className="mt-5 leading-loose text-muted">
-            Additional biography paragraph placeholder.
-            This section will explain the story behind
-            The Lily Files.
+            {settings.biography || "Biography placeholder."}
           </p>
 
           <p className="mt-8 font-handwritten text-4xl text-burgundy">

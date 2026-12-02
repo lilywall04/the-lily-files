@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
-import { categoryLabels, formatDate } from "@/lib/posts";
+import { categoryLabels, formatDate } from "@/lib/formatters";
 import type { Post } from "@/types";
 
 interface FeaturedPostProps {

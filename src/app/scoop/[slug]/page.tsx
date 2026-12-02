@@ -10,23 +10,13 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import {
   getPostBySlug,
   getPostsByCategory,
-  getPublishedPosts,
-  categoryLabels,
-  formatDate,
 } from "@/lib/posts";
+import { categoryLabels, formatDate } from "@/lib/formatters";
 
 interface ArticlePageProps {
   params: Promise<{
     slug: string;
   }>;
-}
-
-export async function generateStaticParams() {
-  const posts = await getPublishedPosts();
-
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
 }
 
 export async function generateMetadata({

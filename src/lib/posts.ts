@@ -1,67 +1,86 @@
-import { posts } from "@/data/mockData";
-import type { PostCategory } from "@/types";
+import "server-only";
 
-export const categoryLabels: Record<PostCategory, string> = {
-  life: "Life Lately",
-  tech: "The Lab",
-  opinions: "Opinions",
-  "photo-diary": "Photo Diary",
-  obsessions: "Obsessions",
-};
+import { createPublicClient } from "@/lib/supabase/public";
+import { mapPost } from "@/lib/mappers";
+import type { Post, PostCategory } from "@/types";
 
-export async function getPublishedPosts() {
-  return posts
-    .filter(
-      (post) =>
-        post.status === "published" &&
-        post.publishedAt !== null
-    )
-    .sort(
-      (a, b) =>
-        new Date(b.publishedAt!).getTime() -
-        new Date(a.publishedAt!).getTime()
-    );
+export async function getPublishedPosts(): Promise<Post[]> {
+  const supabase = createPublicClient();
+
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("status", "published")
+    .order("published_at", { ascending: false });
+
+  if (error) {
+    throw new Error(`Unable to load posts: ${error.message}`);
+  }
+
+  return data.map(mapPost);
 }
 
-export async function getFeaturedPost() {
-  const published = await getPublishedPosts();
+export async function getFeaturedPost(): Promise<Post | null> {
+  const posts = await getPublishedPosts();
 
-  return (
-    published.find((post) => post.featured) ??
-    published[0] ??
-    null
-  );
+  return posts.find((post) => post.featured)
+    ?? posts[0]
+    ?? null;
 }
 
-export async function getRecentPosts(limit = 6) {
-  const published = await getPublishedPosts();
+export async function getRecentPosts(
+  limit = 6
+): Promise<Post[]> {
+  const supabase = createPublicClient();
 
-  return published.slice(0, limit);
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`Unable to load recent posts: ${error.message}`);
+  }
+
+  return data.map(mapPost);
 }
 
-export async function getPostBySlug(slug: string) {
-  const published = await getPublishedPosts();
+export async function getPostBySlug(
+  slug: string
+): Promise<Post | null> {
+  const supabase = createPublicClient();
 
-  return published.find((post) => post.slug === slug);
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Unable to load post: ${error.message}`);
+  }
+
+  return data ? mapPost(data) : null;
 }
 
 export async function getPostsByCategory(
   category: PostCategory
-) {
-  const published = await getPublishedPosts();
+): Promise<Post[]> {
+  const supabase = createPublicClient();
 
-  return published.filter(
-    (post) => post.category === category
-  );
-}
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("category", category)
+    .eq("status", "published")
+    .order("published_at", { ascending: false });
 
-export function formatDate(date: string | null) {
-  if (!date) return "Unpublished";
+  if (error) {
+    throw new Error(`Unable to load category: ${error.message}`);
+  }
 
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(date));
+  return data.map(mapPost);
 }

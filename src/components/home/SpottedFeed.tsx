@@ -1,4 +1,4 @@
-import { formatDate } from "@/lib/posts";
+import { formatDate } from "@/lib/formatters";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { SpottedUpdate } from "@/types";
 
