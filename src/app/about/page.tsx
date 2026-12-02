@@ -41,7 +41,7 @@ export default function AboutPage() {
 
         <div>
           <p className="font-handwritten text-4xl text-burgundy">
-            Hi, I'm Lily.
+            Hi, I&apos;m Lily.
           </p>
 
           <h2 className="mt-4 font-serif text-4xl md:text-5xl">

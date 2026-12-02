@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import Image from "next/image";
 
 interface ImagePlaceholderProps {
   src?: string | null;
@@ -26,11 +27,13 @@ export default function ImagePlaceholder({
         ${aspectRatios[aspectRatio]} ${className}`}
     >
       {src ? (
-        <img
+        <Image
           src={src}
           alt={alt}
+          fill
+          unoptimized
           loading="lazy"
-          className="h-full w-full object-cover"
+          className="object-cover"
         />
       ) : (
         <div
